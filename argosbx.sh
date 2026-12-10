@@ -2577,14 +2577,8 @@ proxy-groups:
   - {name: 🤖 AI 服务, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
   - {name: 🔍 Google, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
   - {name: 🐙 GitHub, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
-  - {name: ☁️ 微软服务, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
-  - {name: 🍎 苹果服务, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
   - {name: 📲 Telegram, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
   - {name: 🎬 流媒体, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
-  - {name: 💳 金融支付, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
-  - {name: 🪙 加密货币, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
-  - {name: 🎮 游戏平台, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
-  - {name: 🌍 国际站点, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
 
 rules:
   - RULE-SET,private_ip,DIRECT,no-resolve
@@ -2598,22 +2592,12 @@ rules:
   - RULE-SET,google_domain,🔍 Google
   - RULE-SET,google_ip,🔍 Google,no-resolve
   - RULE-SET,github_domain,🐙 GitHub
-  - RULE-SET,onedrive_domain,☁️ 微软服务
-  - RULE-SET,microsoft_domain,☁️ 微软服务
-  - RULE-SET,apple_domain,🍎 苹果服务
-  - RULE-SET,apple_ip,🍎 苹果服务,no-resolve
   - RULE-SET,telegram_domain,📲 Telegram
   - RULE-SET,telegram_ip,📲 Telegram,no-resolve
   - RULE-SET,youtube_domain,🎬 流媒体
   - RULE-SET,tiktok_domain,🎬 流媒体
   - RULE-SET,netflix_domain,🎬 流媒体
   - RULE-SET,netflix_ip,🎬 流媒体,no-resolve
-  - RULE-SET,paypal_domain,💳 金融支付
-  - RULE-SET,binance_domain,🪙 加密货币
-  - RULE-SET,okx_domain,🪙 加密货币
-  - RULE-SET,crypto_domain,🪙 加密货币
-  - RULE-SET,steam_domain,🎮 游戏平台
-  - RULE-SET,cn!_domain,🌍 国际站点
   - MATCH,🚀 默认代理
 
 rule-anchor:
@@ -2629,24 +2613,14 @@ rule-providers:
   youtube_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs"}
   google_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs"}
   github_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs"}
-  onedrive_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/onedrive.mrs"}
   microsoftcn_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs"}
-  microsoft_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs"}
   applecn_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs"}
-  apple_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs"}
   telegram_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs"}
   tiktok_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs"}
   netflix_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs"}
-  paypal_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/paypal.mrs"}
-  binance_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/binance.mrs"}
-  okx_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/okx.mrs"}
-  crypto_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-cryptocurrency.mrs"}
   steamcn_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs"}
-  steam_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs"}
-  cn!_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs"}
   cn_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"}
   google_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs"}
-  apple_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo-lite/geoip/apple.mrs"}
   telegram_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs"}
   netflix_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/netflix.mrs"}
   cn_ip: {<<: *ip, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs"}
