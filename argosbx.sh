@@ -2518,6 +2518,7 @@ profile:
   store-fake-ip: true
 
 external-controller: 0.0.0.0:9090
+external-ui: ui
 secret: ""
 
 tun:
