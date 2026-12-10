@@ -2574,7 +2574,6 @@ proxy-groups:
   - {name: 🔯 故障转移, type: fallback, include-all: true, exclude-type: direct, url: "https://www.gstatic.com/generate_204", interval: 300}
   - {name: ⚖️ 负载均衡, type: load-balance, include-all: true, exclude-type: direct, url: "https://www.gstatic.com/generate_204", interval: 300, strategy: round-robin}
   - {name: 🌐 全部节点, type: select, include-all: true, exclude-type: direct}
-  - {name: 🚫 广告拦截, type: select, default-selected: REJECT, proxies: [REJECT, DIRECT, 🚀 默认代理]}
   - {name: 🤖 AI 服务, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
   - {name: 🔍 Google, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
   - {name: 🐙 GitHub, type: select, include-all: true, exclude-type: direct, default-selected: 🚀 默认代理, proxies: [🚀 默认代理, DIRECT]}
@@ -2590,7 +2589,6 @@ proxy-groups:
 rules:
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
-  - RULE-SET,reject_domain,🚫 广告拦截
   - RULE-SET,microsoftcn_domain,DIRECT
   - RULE-SET,applecn_domain,DIRECT
   - RULE-SET,steamcn_domain,DIRECT
@@ -2627,7 +2625,6 @@ rule-providers:
   fakeipfilter_cn: {<<: *domain_text, url: "https://cdn.jsdelivr.net/gh/qichiyuhub/rule@main/rules/fakeipfilter-cn.list"}
   fakeipfilter_!cn: {<<: *domain_text, url: "https://cdn.jsdelivr.net/gh/qichiyuhub/rule@main/rules/fakeipfilter-!cn.list"}
   private_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs"}
-  reject_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs"}
   ai_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs"}
   youtube_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs"}
   google_domain: {<<: *domain, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs"}
