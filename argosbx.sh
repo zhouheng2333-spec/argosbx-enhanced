@@ -104,6 +104,18 @@ apt update >/dev/null 2>&1 && apt install -y busybox coreutils util-linux iptabl
 fi
 touch sbx_update
 fi
+if ! command -v busybox >/dev/null 2>&1; then
+echo "检测到订阅服务依赖 busybox 缺失，正在补装……"
+if command -v apk >/dev/null 2>&1; then
+apk update >/dev/null 2>&1 && apk add --no-cache busybox busybox-extras >/dev/null 2>&1
+elif command -v apt >/dev/null 2>&1; then
+export DEBIAN_FRONTEND=noninteractive
+apt update >/dev/null 2>&1 && apt install -y busybox >/dev/null 2>&1
+fi
+if ! command -v busybox >/dev/null 2>&1; then
+echo "警告：busybox 自动安装失败，订阅 HTTP 服务可能无法启动，请手动安装 busybox。"
+fi
+fi
 fi
 v4v6(){
 v4=$( (command -v curl >/dev/null 2>&1 && curl -s4m5 -k "$v46url" 2>/dev/null) || (command -v wget >/dev/null 2>&1 && timeout 3 wget -4 --tries=2 -qO- "$v46url" 2>/dev/null) )
